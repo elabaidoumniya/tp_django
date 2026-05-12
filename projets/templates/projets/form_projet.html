@@ -1,0 +1,57 @@
+{% extends 'projets/base.html' %}
+
+{% block title %}{% if projet %}Modifier{% else %}Nouveau{% endif %} Projet{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">
+        <h4>{% if projet %}✏️ Modifier le projet{% else %}➕ Nouveau projet{% endif %}</h4>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Nom *</label>
+            <input type="text" name="nom" class="form-control"
+                   value="{{ projet.nom|default:'' }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Description</label>
+            <textarea name="description" class="form-control" rows="3">{{ projet.description|default:'' }}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Statut</label>
+            <select name="statut" class="form-select">
+              <option value="actif"   {% if projet.statut == 'actif'   %}selected{% endif %}>Actif</option>
+              <option value="archivé" {% if projet.statut == 'archivé' %}selected{% endif %}>Archivé</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Date début</label>
+              <input type="date" name="date_debut" class="form-control"
+                     value="{{ projet.date_debut|default:'' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Date fin</label>
+              <input type="date" name="date_fin" class="form-control"
+                     value="{{ projet.date_fin|default:'' }}">
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">💾 Enregistrer</button>
+            <a href="{% url 'liste_projets' %}" class="btn btn-secondary">Annuler</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

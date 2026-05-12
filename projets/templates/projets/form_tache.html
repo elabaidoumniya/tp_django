@@ -1,0 +1,65 @@
+{% extends 'projets/base.html' %}
+
+{% block title %}Nouvelle Tâche{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">
+        <h4>➕ Nouvelle tâche — {{ projet.nom }}</h4>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Titre *</label>
+            <input type="text" name="titre" class="form-control" required>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Statut</label>
+              <select name="statut" class="form-select">
+                <option value="todo">Todo</option>
+                <option value="en cours">En cours</option>
+                <option value="terminé">Terminé</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Priorité</label>
+              <select name="priorite" class="form-select">
+                <option value="basse">Basse</option>
+                <option value="moyenne" selected>Moyenne</option>
+                <option value="haute">Haute</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Notes</label>
+            <textarea name="notes" class="form-control" rows="2"></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Date début</label>
+              <input type="date" name="date_debut" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Date fin</label>
+              <input type="date" name="date_fin" class="form-control">
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">💾 Enregistrer</button>
+            <a href="{% url 'detail_projet' projet.id %}" class="btn btn-secondary">Annuler</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
